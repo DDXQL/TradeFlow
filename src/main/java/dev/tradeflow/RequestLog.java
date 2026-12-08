@@ -13,23 +13,9 @@ import java.util.UUID;
 @Component
 class RequestLog extends OncePerRequestFilter {
     private static final Logger LOG = LoggerFactory.getLogger(RequestLog.class);
-    private final Accounts accounts;
-
-    RequestLog(Accounts accounts) {
-        this.accounts = accounts;
-    }
-
     protected void doFilterInternal(
             HttpServletRequest req, HttpServletResponse res, FilterChain chain)
             throws ServletException, IOException {
-        if (req.getRequestURI().equals("/actuator/prometheus")) {
-            try {
-                accounts.actor(req).admin();
-            } catch (Fault e) {
-                res.sendError(e.status);
-                return;
-            }
-        }
         String trace = UUID.randomUUID().toString();
         res.setHeader("X-Request-Id", trace);
         long start = System.nanoTime();
