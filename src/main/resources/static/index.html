@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TradeFlow · 交易工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">≋</span>TradeFlow</div><span class="edition">交易与库存管理</span><div id="identity"></div></header>
+<main><section id="access"><div class="intro"><small>TRADEFLOW / WORKSPACE</small><h1>交易工作台</h1><p>管理商品库存，跟踪每笔订单从预留、支付到退款的状态。</p><div class="route"><span>库存预留</span><i>→</i><span>模拟支付</span><i>→</i><span>事件审计</span></div></div>
+<form id="auth"><h2 id="formTitle">登录账户</h2><label>用户名<input name="username" autocomplete="username" required minlength="3" maxlength="48"></label><label>密码<input name="password" type="password" required minlength="8" maxlength="64" autocomplete="current-password"></label><button id="submitAuth">登录</button><button type="button" class="link" id="switchAuth">注册买家账户</button></form></section>
+<section id="workspace" hidden><div class="heading"><div><small id="sectionTag"></small><h1 id="viewTitle"></h1></div><button class="outline" id="refresh">刷新数据</button></div>
+<nav id="tabs" aria-label="工作视图"></nav><div id="panel"></div></section><p id="notice" role="status" aria-live="polite"></p>
+<dialog id="dialog"><form id="actionForm"><h2 id="dialogTitle"></h2><div id="fields"></div><div class="buttons"><button type="button" class="outline" id="closeDialog">关闭</button><button id="confirm">确认</button></div></form></dialog>
+</main><footer><strong>TradeFlow</strong><span>V1.0 · 模拟交易环境</span></footer></body></html>
