@@ -22,3 +22,8 @@ CREATE TABLE IF NOT EXISTS audit_events (
  received_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
 );
 INSERT INTO products(id,name,price_cents,stock) VALUES(1,'岩灰便携键盘',32900,80),(2,'雾蓝桌面支架',14900,50),(3,'石墨旅行收纳包',8900,120) ON DUPLICATE KEY UPDATE id=products.id;
+CREATE TABLE IF NOT EXISTS stock_receipts (
+ id CHAR(36) PRIMARY KEY, operator_id BIGINT NOT NULL, request_key VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ product_id BIGINT NOT NULL, quantity INT NOT NULL CHECK(quantity>0), created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ UNIQUE(operator_id,request_key), FOREIGN KEY(operator_id) REFERENCES accounts(id)
+);

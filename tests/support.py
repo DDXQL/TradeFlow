@@ -92,5 +92,5 @@ def save(name,obj):
 
 
 def ready():
-    return eventually(lambda:request("/actuator/health")[0]==200)
+    return eventually(lambda:request("/actuator/health/readiness")[0]==200 and request("/actuator/health")[0]==200)
 
