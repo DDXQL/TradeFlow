@@ -1,0 +1,9 @@
+{
+  "signal": "SIGKILL",
+  "observed_innodb_wait": true,
+  "orders_after_crash": 0,
+  "stock_after_crash": 2,
+  "same_request_after_restart": 200,
+  "stock_after_retry": 1,
+  "events_after_retry": 1
+}

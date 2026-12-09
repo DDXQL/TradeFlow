@@ -1,0 +1,49 @@
+name: TradeFlow acceptance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: tradeflow-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  local-stack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EVIDENCE_DIR: work/ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build application and run JUnit
+        run: docker compose up --build -d
+      - name: Verify transactions and service recovery
+        run: |
+          python tests/verify_benchmark.py
+          python tests/integration.py
+          python tests/trade_invariants.py
+          python tests/recovery.py
+          python tests/relay_window.py
+          python tests/rollback.py
+      - name: Install Chromium for Playwright
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise buyer and operator screens
+        run: |
+          python tests/browser.py
+          python tests/browser_errors.py
+          python tests/stock.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-evidence
+          path: work/ci
+          retention-days: 7
+      - name: Tear down job resources
+        if: always()
+        run: docker compose down --volumes

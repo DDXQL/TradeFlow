@@ -1,0 +1,15 @@
+{
+  "expired_owner": {
+    "event": 30,
+    "audited_while_unsent": true,
+    "eventually_marked_sent": true,
+    "audit_rows": 1,
+    "successor_lease_preserved": true
+  },
+  "kill_after_delivery": {
+    "event": 31,
+    "audited_while_unsent": true,
+    "eventually_marked_sent": true,
+    "audit_rows": 1
+  }
+}

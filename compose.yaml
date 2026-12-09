@@ -1,0 +1,66 @@
+name: tradeflow
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: tradeflow
+      MYSQL_USER: tradeflow
+      MYSQL_PASSWORD: ${DB_PASSWORD:-demo-db-local}
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD:-demo-root-local}
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -utradeflow tradeflow -e "SELECT 1"']
+      interval: 3s
+      timeout: 3s
+      retries: 60
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx384m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+  app:
+    build: .
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:${PORT:-8180}:8180"]
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:-demo-db-local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-demo-operator-2026}
+      ORDER_STRATEGY: ${ORDER_STRATEGY:-conditional}
+      ORDER_RATE: ${ORDER_RATE:-120}
+      RESERVATION_SECONDS: ${RESERVATION_SECONDS:-900}
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx512m -XX:ActiveProcessorCount=4
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  mysql-data:
+  redis-data:
+  kafka-data:

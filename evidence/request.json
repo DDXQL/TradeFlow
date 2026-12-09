@@ -1,0 +1,14 @@
+{
+  "@timestamp": "2026-12-08T15:42:17.440492811Z",
+  "@version": "1",
+  "message": "http_request",
+  "logger_name": "dev.tradeflow.RequestLog",
+  "thread_name": "http-nio-8180-exec-5",
+  "level": "INFO",
+  "level_value": 20000,
+  "request_id": "952ffd2b-c7d6-42b4-82dc-720e38712b1f",
+  "method": "POST",
+  "path": "/api/orders",
+  "status": 200,
+  "elapsed_us": 96512
+}

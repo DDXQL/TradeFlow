@@ -1,0 +1,19 @@
+{
+  "chromium": "156.0.8078.79",
+  "buyer": [
+    "register",
+    "order",
+    "pay",
+    "refund",
+    "cancel",
+    "logout"
+  ],
+  "operator": [
+    "login",
+    "desk",
+    "create product",
+    "change price"
+  ],
+  "mobile_width": 390,
+  "page_errors": []
+}

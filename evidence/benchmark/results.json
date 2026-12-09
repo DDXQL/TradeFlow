@@ -1,0 +1,324 @@
+{
+  "utc": "2026-12-08T15:37:27.568238+00:00",
+  "workers": 16,
+  "warm": 256,
+  "requests": 2048,
+  "source": "2aca8863f835db69c9d92f18686c219fc5efca9b",
+  "clock_ticks_per_sec": 100,
+  "images": {
+    "tradeflow-app": "sha256:b5e550966cf26bd721d260cd0e700b281b7d9940a6daeeb6d58906e8182b5eac",
+    "mysql:8.4": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+    "redis:7.4-alpine": "sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+    "apache/kafka:3.9.1": "sha256:44a48f9d78af26959fa4d61accb9be35f939a79bfdae05cad6df4baca8e22eeb"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "strategy": "baseline",
+      "elapsed_s": 6.068648013000029,
+      "throughput_rps": 337.4722006636159,
+      "p50_ms": 45.873,
+      "p95_ms": 66.414,
+      "p99_ms": 87.647,
+      "http_counts": {
+        "200": 2048
+      },
+      "error_rate": 0.0,
+      "before": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 1428,
+          "VmHWM": 349656,
+          "VmRSS": 349656
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 182,
+          "VmHWM": 518428,
+          "VmRSS": 518428
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 20,
+          "VmHWM": 9996,
+          "VmRSS": 9996
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 666,
+          "VmHWM": 362332,
+          "VmRSS": 362332
+        }
+      },
+      "after": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 2535,
+          "VmHWM": 399600,
+          "VmRSS": 399600
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 507,
+          "VmHWM": 522604,
+          "VmRSS": 522604
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 39,
+          "VmHWM": 10004,
+          "VmRSS": 10004
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 937,
+          "VmHWM": 399496,
+          "VmRSS": 396676
+        }
+      },
+      "cpu_cores": {
+        "app": 1.824129522141713,
+        "db": 0.535539380935914,
+        "redis": 0.031308456116253436,
+        "kafka": 0.44655745302656213
+      },
+      "orders_units_distinct_keys": [
+        2048,
+        2048,
+        2048
+      ],
+      "ending_stock": 0
+    },
+    {
+      "round": 2,
+      "strategy": "conditional",
+      "elapsed_s": 6.260672391999947,
+      "throughput_rps": 327.1214131276041,
+      "p50_ms": 44.451,
+      "p95_ms": 90.813,
+      "p99_ms": 111.269,
+      "http_counts": {
+        "200": 2048
+      },
+      "error_rate": 0.0,
+      "before": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 1638,
+          "VmHWM": 376080,
+          "VmRSS": 373296
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 113,
+          "VmHWM": 519420,
+          "VmRSS": 519420
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 16,
+          "VmHWM": 10080,
+          "VmRSS": 10080
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 665,
+          "VmHWM": 361308,
+          "VmRSS": 361308
+        }
+      },
+      "after": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 2781,
+          "VmHWM": 402784,
+          "VmRSS": 402784
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 418,
+          "VmHWM": 523636,
+          "VmRSS": 523636
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 35,
+          "VmHWM": 10088,
+          "VmRSS": 10088
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 917,
+          "VmHWM": 393964,
+          "VmRSS": 391592
+        }
+      },
+      "cpu_cores": {
+        "app": 1.825682496117439,
+        "db": 0.48716812013632443,
+        "redis": 0.03034817797570546,
+        "kafka": 0.4025126763093566
+      },
+      "orders_units_distinct_keys": [
+        2048,
+        2048,
+        2048
+      ],
+      "ending_stock": 0
+    },
+    {
+      "round": 3,
+      "strategy": "conditional",
+      "elapsed_s": 8.06682329499995,
+      "throughput_rps": 253.87936801211572,
+      "p50_ms": 56.779,
+      "p95_ms": 87.71,
+      "p99_ms": 146.181,
+      "http_counts": {
+        "200": 2048
+      },
+      "error_rate": 0.0,
+      "before": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 1641,
+          "VmHWM": 373952,
+          "VmRSS": 373952
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 128,
+          "VmHWM": 519320,
+          "VmRSS": 519320
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 14,
+          "VmHWM": 9772,
+          "VmRSS": 9772
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 634,
+          "VmHWM": 398860,
+          "VmRSS": 398860
+        }
+      },
+      "after": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 2874,
+          "VmHWM": 399832,
+          "VmRSS": 388384
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 507,
+          "VmHWM": 523688,
+          "VmRSS": 523688
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 38,
+          "VmHWM": 9780,
+          "VmRSS": 9780
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 960,
+          "VmHWM": 419548,
+          "VmRSS": 404900
+        }
+      },
+      "cpu_cores": {
+        "app": 1.5284827185495053,
+        "db": 0.4698255882646087,
+        "redis": 0.02975148843891981,
+        "kafka": 0.40412438462866074
+      },
+      "orders_units_distinct_keys": [
+        2048,
+        2048,
+        2048
+      ],
+      "ending_stock": 0
+    },
+    {
+      "round": 4,
+      "strategy": "baseline",
+      "elapsed_s": 6.400916196000026,
+      "throughput_rps": 319.9541967569906,
+      "p50_ms": 48.197,
+      "p95_ms": 75.042,
+      "p99_ms": 93.235,
+      "http_counts": {
+        "200": 2048
+      },
+      "error_rate": 0.0,
+      "before": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 1473,
+          "VmHWM": 371528,
+          "VmRSS": 371528
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 152,
+          "VmHWM": 519620,
+          "VmRSS": 519620
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 14,
+          "VmHWM": 9896,
+          "VmRSS": 9896
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 648,
+          "VmHWM": 394712,
+          "VmRSS": 394712
+        }
+      },
+      "after": {
+        "app": {
+          "process": "java",
+          "cpu_ticks": 2637,
+          "VmHWM": 409724,
+          "VmRSS": 409724
+        },
+        "db": {
+          "process": "mysqld",
+          "cpu_ticks": 475,
+          "VmHWM": 523968,
+          "VmRSS": 523968
+        },
+        "redis": {
+          "process": "redis-server",
+          "cpu_ticks": 34,
+          "VmHWM": 9908,
+          "VmRSS": 9908
+        },
+        "kafka": {
+          "process": "java",
+          "cpu_ticks": 905,
+          "VmHWM": 412504,
+          "VmRSS": 406676
+        }
+      },
+      "cpu_cores": {
+        "app": 1.818489672974302,
+        "db": 0.5046152614868553,
+        "redis": 0.031245527027049864,
+        "kafka": 0.4015050222975907
+      },
+      "orders_units_distinct_keys": [
+        2048,
+        2048,
+        2048
+      ],
+      "ending_stock": 0
+    }
+  ]
+}

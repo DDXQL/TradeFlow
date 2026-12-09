@@ -1,0 +1,37 @@
+{
+  "cache_revision": 2,
+  "idempotency": {
+    "attempts": 16,
+    "orders": 1,
+    "stock_after": 11
+  },
+  "contention": {
+    "initial_remaining": 11,
+    "attempts": 32,
+    "accepted": 11,
+    "sold_out": 21,
+    "final_stock": 0
+  },
+  "payment": {
+    "callbacks": 12,
+    "refunds": 12,
+    "events": [
+      "PENDING",
+      "PAID",
+      "REFUNDED"
+    ],
+    "restocked": 1
+  },
+  "pay_cancel_race": [
+    409,
+    200
+  ],
+  "reservation_expiry": "CANCELLED",
+  "authorization_and_limits": [
+    "401",
+    "403",
+    "owner isolation",
+    "revocation",
+    "429 at seeded window boundary"
+  ]
+}

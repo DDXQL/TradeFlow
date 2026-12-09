@@ -1,0 +1,9 @@
+{
+  "parallel_replays": 12,
+  "initial": 5,
+  "receipt_units": 7,
+  "browser_receipt_units": 3,
+  "final": 15,
+  "reserved_return_headroom": true,
+  "buyer_denied": true
+}
