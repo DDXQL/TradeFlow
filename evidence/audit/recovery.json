@@ -1,0 +1,12 @@
+{
+  "broker_stopped_before_commit": true,
+  "signal": "SIGKILL",
+  "retried_order_same_id": true,
+  "starting_stock": 3,
+  "ending_stock": 2,
+  "event_id": 29,
+  "extra_kafka_records": 3,
+  "deliveries_before": 1.0,
+  "deliveries_after": 4.0,
+  "audit_rows_for_event": 1
+}

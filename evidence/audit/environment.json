@@ -1,0 +1,17 @@
+{
+  "candidate": "5af7568c4793910e1b42adc99f8f9bb019b112b3",
+  "application_source": "a716181a12ee9c09a9553e414f3e7494a6792220",
+  "docker": "29.9.2",
+  "compose": "2.40.3",
+  "images": {
+    "app": "sha256:44add316a63fe673842dd77e69c39d586a0e3cfe49d2c8ed49278b589b0f4a7c",
+    "db": "sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280",
+    "redis": "sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+    "kafka": "sha256:44a48f9d78af26959fa4d61accb9be35f939a79bfdae05cad6df4baca8e22eeb"
+  },
+  "mysql": "8.4.13",
+  "redis": "Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "app_security": "10001:10001 [ALL] [no-new-privileges:true]",
+  "app_port": "127.0.0.1:8180"
+}

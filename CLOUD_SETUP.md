@@ -54,3 +54,7 @@ python3 tests/stock.py
 `docker compose logs app` 查看 JSON 日志。用运营会话访问 /actuator/prometheus。Kafka 中断期间查看 /api/admin/desk 的 pendingEvents，恢复后比较 MySQL 的 outbox 与 audit_events。限流测试会预置一个测试买家的 Redis 计数；超时测试只调整自己的订单时间；库存上界测试只修改独立商品。
 
 GitHub Actions 的 PR 工作流使用公开仓库的标准 Linux runner，构建、执行单元/集成/故障/浏览器用例，上传验收产物。短时性能实验在同一台云机串行运行，独立于 CI 的共享 runner。
+
+### 独立审计回归
+
+在独占的本机演示栈依次运行 `python3 tests/trade_invariants.py`、`python3 tests/relay_window.py`、`python3 tests/browser_errors.py`。投递窗口脚本会临时持有专属 outbox 行、等待 Redis 租约自然到期并重启本项目 app，请为它预留约两分钟。浏览器异常脚本只撤销新建测试买家的会话。CSV 离线复核使用 `python3 tests/verify_benchmark.py`。审计覆盖和证据见[版本报告](docs/RC1_AUDIT.md)。

@@ -1,0 +1,20 @@
+{
+  "initial": 20,
+  "received": 5,
+  "final_available": 25,
+  "held": 0,
+  "ordered_winners": [
+    "PAID",
+    "CANCELLED"
+  ],
+  "concurrent_winners": [
+    "CANCELLED",
+    "CANCELLED",
+    "CANCELLED",
+    "PAID",
+    "PAID",
+    "CANCELLED"
+  ],
+  "late_old_revision_refill": true,
+  "unit_price_cents": 1999
+}

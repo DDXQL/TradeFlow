@@ -33,3 +33,5 @@ EVIDENCE_DIR=work/reproduction python3 tests/benchmark.py
 - [运行参数、镜像 ID、资源分项和库存核对](evidence/benchmark/results.json)
 - [第 1 轮基线](evidence/benchmark/1-baseline.csv) · [第 2 轮条件更新](evidence/benchmark/2-conditional.csv) · [第 3 轮条件更新](evidence/benchmark/3-conditional.csv) · [第 4 轮基线](evidence/benchmark/4-baseline.csv)
 - [客户端与数据核对脚本](tests/benchmark.py)
+
+用 `python3 tests/verify_benchmark.py` 可离线复算。脚本逐轮核对请求编号、状态分布、nearest-rank 延迟和资源分项。CSV 只有请求编号、状态和耗时，整批秒数、CPU ticks 与 RSS 来自同目录 JSON。墙钟和进程快照无法仅凭 CSV 独立恢复。历史结果对应 `2aca886` 的镜像，求职版沿用这组实验数据。

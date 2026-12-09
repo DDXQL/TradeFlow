@@ -1,5 +1,7 @@
 # V1.0 RC1 验收记录
 
+本页保留 RC1 初验记录。复审覆盖、修复和求职版本定位见[独立工程审计](docs/RC1_AUDIT.md)。
+
 云环境以 Docker Compose 启动真实 MySQL 8.4.13、Redis 7.4.12、Kafka 3.9.1 以及 Spring Boot 应用。业务验收走实际 HTTP、数据库、Kafka 消费组与 Chromium 页面。测试轮次使用独立用户、商品与请求键。
 
 | 能力 | 检查方式与结果 | 精选证据 |

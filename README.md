@@ -4,6 +4,14 @@ TradeFlow 是一个可本地运行的 Java 交易与库存平台。买家注册�
 
 ![运营工作台的实测截图](evidence/operations.png)
 
+### 演示与审阅入口
+
+| 时间 | 路径 |
+|---|---|
+| 1 分钟 | 查看[买家支付画面](evidence/buyer-paid.png)、[运营工作台](evidence/operations.png)和[库存争抢后的页面反馈](evidence/audit/stock-conflict.png)。 |
+| 5 分钟 | 按下方步骤启动工作台，跟随[双角色演示脚本](PORTFOLIO.md#五分钟演示)完成一笔退款并核对库存。 |
+| 技术面试 | 从[独立审计与版本定位](docs/RC1_AUDIT.md)进入原始证据、[架构图](docs/ARCHITECTURE.md)、[源码索引](LEARNING_MAP.md)和[简历材料](PORTFOLIO.md)。 |
+
 ### 三步体验
 
 1. 在已安装 Docker 和 Compose v2 的机器上执行下面的命令。
