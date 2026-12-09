@@ -286,6 +286,12 @@ dialog {
   width: min(420px, 92vw);
   color: inherit;
 }
+#dialogError {
+  color: #963a24;
+}
+#dialogError:empty {
+  display: none;
+}
 dialog::backdrop {
   background: #112b3370;
 }

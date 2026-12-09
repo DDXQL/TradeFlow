@@ -9,5 +9,5 @@ RUN --mount=type=cache,target=/root/.m2/repository \
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /build/target/tradeflow-*.jar app.jar
-USER 10001
+USER 10001:10001
 ENTRYPOINT ["java","-XX:MaxRAMPercentage=65","-jar","app.jar"]

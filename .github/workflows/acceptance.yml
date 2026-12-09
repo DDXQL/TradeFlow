@@ -23,8 +23,11 @@ jobs:
         run: docker compose up --build -d
       - name: Verify transactions and service recovery
         run: |
+          python tests/verify_benchmark.py
           python tests/integration.py
+          python tests/trade_invariants.py
           python tests/recovery.py
+          python tests/relay_window.py
           python tests/rollback.py
       - name: Install Chromium for Playwright
         run: |
@@ -33,6 +36,7 @@ jobs:
       - name: Exercise buyer and operator screens
         run: |
           python tests/browser.py
+          python tests/browser_errors.py
           python tests/stock.py
       - uses: actions/upload-artifact@v4
         if: always()

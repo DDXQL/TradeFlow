@@ -3,6 +3,7 @@ package dev.tradeflow;
 import io.micrometer.core.instrument.MeterRegistry;
 
 import org.apache.kafka.clients.admin.NewTopic;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -88,8 +89,18 @@ class Delivery {
     }
 
     @KafkaListener(topics = TOPIC)
-    void consume(String value) {
-        long id = Long.parseLong(value);
+    void consume(ConsumerRecord<String, String> record) {
+        long id;
+        try {
+            id = Long.parseLong(record.value());
+            if (id <= 0) throw new NumberFormatException();
+        } catch (NumberFormatException invalidId) {
+            // A bad reference can never become a valid outbox ID on redelivery.
+            metrics.counter("tradeflow.consumer.invalid").increment();
+            org.slf4j.LoggerFactory.getLogger(Delivery.class)
+                    .warn("Invalid event ID at partition {} offset {}", record.partition(), record.offset());
+            return;
+        }
         // Kafka carries the durable event ID. Only committed outbox rows can create audit entries.
         db.update(
                 """

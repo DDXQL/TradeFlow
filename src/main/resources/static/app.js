@@ -3,6 +3,7 @@ const $ = (s) => document.querySelector(s);
 let user = JSON.parse(sessionStorage.getItem("tradeflow-user") || "null"),
   registering = false,
   view = "",
+  renderVersion = 0,
   action,
   timer;
 const states = {
@@ -13,7 +14,14 @@ const states = {
 };
 const words = {
   BAD_CREDENTIALS: "用户名或密码错误",
-  STOCK_UNAVAILABLE: "库存不足",
+  STOCK_UNAVAILABLE: "库存不足，请关闭窗口并刷新商品库存",
+  LOGIN_REQUIRED: "登录已过期，请重新登录",
+  CANNOT_CANCEL: "订单状态已变更，无法取消，请刷新订单",
+  CANNOT_REFUND: "当前订单无法退款，请刷新订单",
+  ORDER_CLOSED: "订单已关闭，请刷新订单",
+  STOCK_CAPACITY: "入库数量超出库存上限",
+  INVALID_INPUT: "请检查输入的格式和范围",
+  KEY_REUSED: "请求已处理，请关闭窗口并刷新记录",
   NAME_TAKEN: "用户名已被使用",
   RATE_LIMITED: "请求过于频繁，请稍后重试",
 };
@@ -32,6 +40,7 @@ function notice(msg) {
   timer = setTimeout(() => ($("#notice").textContent = ""), 3500);
 }
 async function api(path, method = "GET", body, headers = {}) {
+  const caller = user;
   const res = await fetch("/api/" + path, {
     method,
     headers: {
@@ -49,7 +58,7 @@ async function api(path, method = "GET", body, headers = {}) {
     value = {};
   }
   if (!res.ok) {
-    if (res.status === 401 && user) {
+    if (res.status === 401 && caller && user === caller) {
       setUser(null);
       render();
     }
@@ -58,6 +67,9 @@ async function api(path, method = "GET", body, headers = {}) {
   return value;
 }
 function setUser(value) {
+  notice("");
+  $("#dialog").close();
+  $("#panel").replaceChildren();
   user = value;
   sessionStorage.setItem("tradeflow-user", JSON.stringify(user));
   view = user?.role === "ADMIN" ? "运营总览" : "商品库存";
@@ -81,23 +93,31 @@ function dialog(title, fields, label, fn) {
   $("#dialogTitle").textContent = title;
   $("#fields").innerHTML = fields;
   $("#confirm").textContent = label;
+  $("#dialogError").textContent = "";
   action = fn;
   $("#dialog").showModal();
 }
 $("#closeDialog").onclick = () => $("#dialog").close();
+$("#dialog").oncancel = (e) => {
+  if ($("#confirm").disabled) e.preventDefault();
+};
 $("#actionForm").onsubmit = async (e) => {
   e.preventDefault();
   const b = $("#confirm");
   b.disabled = true;
+  $("#closeDialog").disabled = true;
+  $("#dialogError").textContent = "";
   try {
     await action(Object.fromEntries(new FormData(e.target)));
     $("#dialog").close();
-    await render();
     notice("操作成功");
+    await render().catch(() => notice("操作已提交，刷新失败，请点击刷新数据"));
   } catch (e) {
-    alert(e.message);
+    if ($("#dialog").open) $("#dialogError").textContent = e.message;
+    else notice(e.message);
   } finally {
     b.disabled = false;
+    $("#closeDialog").disabled = false;
   }
 };
 $("#switchAuth").onclick = () => {
@@ -179,6 +199,7 @@ function orderTable(rows, admin) {
   );
 }
 async function render() {
+  const version = ++renderVersion;
   $("#access").hidden = !!user;
   $("#workspace").hidden = !user;
   $("#identity").innerHTML = "";
@@ -190,9 +211,13 @@ async function render() {
     escape(user.username) +
     '</span><button id="logout">退出</button>';
   $("#logout").onclick = async () => {
-    await api("logout", "POST");
-    setUser(null);
-    render();
+    try {
+      await api("logout", "POST");
+      setUser(null);
+      await render();
+    } catch (e) {
+      notice(e.message);
+    }
   };
   $("#sectionTag").textContent = admin ? "OPERATIONS" : "TRADING";
   $("#viewTitle").textContent = view;
@@ -210,6 +235,7 @@ async function render() {
       render().catch((e) => notice(e.message));
     }
   };
+  $("#panel").replaceChildren();
   let panel = "";
   if (view === "运营总览") {
     const d = await api("admin/desk");
@@ -240,7 +266,7 @@ async function render() {
         p.id,
         money(p.price_cents),
         p.stock,
-        btn("buy", p.id, "下单") +
+        (p.stock ? btn("buy", p.id, "下单") : '<button class="mini" disabled>已售罄</button>') +
           (admin
             ? " " +
               btn("price", p.id, "调价") +
@@ -251,7 +277,7 @@ async function render() {
       admin ? btn("add", "", "新增商品") : "",
     );
   }
-  $("#panel").innerHTML = panel;
+  if (version === renderVersion) $("#panel").innerHTML = panel;
 }
 $("#panel").onclick = async (e) => {
   const op = e.target.dataset.op,
@@ -259,13 +285,20 @@ $("#panel").onclick = async (e) => {
   if (!op) return;
   try {
     if (op === "buy") {
-      const p = await api("products/" + id),
-        key = crypto.randomUUID();
+      const version = renderVersion;
+      const p = await api("products/" + id);
+      if (renderVersion !== version || $("#dialog").open) return;
+      if (p.stock === 0) {
+        await render();
+        notice("商品已售罄");
+        return;
+      }
+      const key = crypto.randomUUID();
       dialog(
         "下单 · " + p.name,
         field(
           "quantity",
-          "数量（可售 " + p.stock + "）",
+          "数量（打开时可售 " + p.stock + "）",
           "number",
           1,
           Math.min(p.stock, 1000),
